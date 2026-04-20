@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDA: Análisis Exploratorio de Datos</title>
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --secondary: #10B981;
+            --dark: #1F2937;
+            --light: #F3F4F6;
+            --white: #FFFFFF;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #818CF8);
+            color: var(--white);
+            padding: 4rem 2rem;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        header p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .step-container {
+            display: grid;
+            gap: 2rem;
+            margin-top: -2rem;
+        }
+
+        .step-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--secondary);
+        }
+
+        .step-number {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            width: 30px;
+            height: 30px;
+            text-align: center;
+            line-height: 30px;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-right: 1rem;
+        }
+
+        .step-title {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .step-content {
+            color: #4B5563;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 2rem;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #4338CA;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #6B7280;
+            margin-top: 3rem;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <h1>Análisis Exploratorio de Datos</h1>
+        <p>Descubre los patrones ocultos y toma decisiones basadas en datos paso a paso.</p>
+    </header>
+
+    <div class="container">
+        <div class="step-container">
+            
+            <div class="step-card">
+                <h2 class="step-title"><span class="step-number">1</span> Selección del Dataset</h2>
+                <p class="step-content">
+                    El primer paso consiste en identificar y seleccionar un conjunto de datos relevante para el problema de negocio. En este caso, utilizamos un conjunto de datos de órdenes de delivery (<i>waddahali/order-delivery-dataset</i>) que contiene información valiosa sobre restaurantes, conductores y clientes.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <h2 class="step-title"><span class="step-number">2</span> Importación de Datos</h2>
+                <p class="step-content">
+                    Utilizando Python y librerías especializadas como Pandas y Kagglehub, conectamos la fuente de datos y cargamos la información a un entorno de trabajo seguro. Esto nos permite transformar los datos crudos en un DataFrame estructurado y listo para ser manipulado.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <h2 class="step-title"><span class="step-number">3</span> Limpieza de Datos</h2>
+                <p class="step-content">
+                    Los datos del mundo real suelen estar incompletos o contener errores. En esta fase, nos encargamos de manejar valores nulos (NA), eliminar registros duplicados, corregir formatos de fecha y validar la consistencia de las variables como coordenadas, precios y tiempos de entrega.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <h2 class="step-title"><span class="step-number">4</span> Análisis de Datos</h2>
+                <p class="step-content">
+                    Aplicamos técnicas estadísticas y visualizaciones gráficas para entender la distribución y relación entre las variables. Calculamos estadísticas descriptivas, creamos tablas de frecuencia, mapas de calor, y evaluamos cómo factores como el tráfico afectan los tiempos de entrega.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <h2 class="step-title"><span class="step-number">5</span> Toma de Decisiones y Predicción</h2>
+                <p class="step-content">
+                    Con los insights obtenidos, no solo tomamos decisiones informadas sobre la operación (e.g., optimizar rutas o mejorar la disponibilidad de conductores), sino que también implementamos modelos predictivos (Machine Learning) para estimar tiempos de entrega en tiempo real y mejorar la experiencia del cliente.
+                </p>
+            </div>
+
+        </div>
+
+        <div style="text-align: center;">
+            <a href="#" class="btn" onclick="alert('Inicia la aplicación Streamlit ejecutando: streamlit run app.py')">Ir al Dashboard Interactivo</a>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Dashboard Analytics - Todos los derechos reservados.
+    </footer>
+
+</body>
+</html>
